@@ -138,7 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 <div class="stage" id="stage"><div class="scene" id="scene"><img src="casa-stinsa.jpg" alt="Das Haus vom Weihnachtsmann im Schnee, am Abend" id="house"></div></div>
 <div class="tip" id="tip"></div>
-<div class="bar"><span id="info"></span><label class="sw" for="prev" id="prevwrap" hidden><input type="checkbox" id="prev"> Vorschau: alle Fenster geöffnet (nur für dich)</label></div>
+<div class="bar"><span id="info"></span><input type="checkbox" id="prev" hidden></div>
 </section>
 
 <main>
@@ -228,7 +228,7 @@ const bs=`${(IW/w*100).toFixed(2)}% ${(IH/h*100).toFixed(2)}%`,bp=`${((cx-w/2)/(
 return `<button class="hs ${o?'open':'lock'} ${x.g?'gift':''} ${x.d===today?'today':''}" data-d="${x.d}" style="left:${((cx-w/2)/IW*100).toFixed(2)}%;top:${((cy-h/2)/IH*100).toFixed(2)}%;width:${(w/IW*100).toFixed(2)}%;height:${(h/IH*100).toFixed(2)}%;--bs:${bs};--bp:${bp}" aria-label="${x.g?'Tür':'Fenster'} ${x.d}${o?': '+esc(x.t):', öffnet am '+x.d+'. Dezember'}"><span class="tag">${lock(x.d,o,x.g)}</span></button>`}).join(''));
 requestAnimationFrame(()=>requestAnimationFrame(()=>scene.querySelectorAll('.hs.open').forEach(b=>b.classList.add('lit'))));
 const n=D.filter(x=>x.d<=today).length;
-info.textContent=prev.checked?'Vorschau: Alle Fenster und die Tür sind geöffnet.':(n?`${n} von 15 geöffnet.`:'Das erste Fenster leuchtet am 10. Dezember auf.')}
+info.textContent=(n?`${n} von 15 geöffnet.`:'Das erste Fenster leuchtet am 10. Dezember auf.')}
 let cur=null;
 function giftBlock(){
 const L=[[GIFT,'Kostenloses Geschenk öffnen','btn'],[DHH,'Gratismonat bei doHealthyHabits sichern','btn ghost'],[AMB,'Ich möchte doHealthyHabits-Botschafterin werden','btn ghost']].filter(a=>a[0]);
@@ -262,7 +262,7 @@ document.addEventListener('keydown',e=>{if(!room.classList.contains('show'))retu
 addEventListener('resize',()=>{if(room.classList.contains('show'))sackPoint()});
 prev.addEventListener('change',render);
 /* previzualizarea apare doar cu #preview la sfârșitul linkului */
-const showPrev=()=>{const on=location.hash==='#preview';document.getElementById('prevwrap').hidden=!on;if(prev.checked!==on){prev.checked=on;render()}};
+const showPrev=()=>{const on=location.hash==='#preview';if(prev.checked!==on){prev.checked=on;render()}};
 addEventListener('hashchange',showPrev);
 /* formularul de reamintire trimite adresa în Brevo */
 const ok=document.getElementById('ok');
