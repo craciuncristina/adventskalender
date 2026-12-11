@@ -281,6 +281,7 @@ function unlock(){document.body.classList.remove('locked');window.scrollTo(0,0);
 function showDone(){try{localStorage.setItem('advent2026','1')}catch(_){}document.getElementById('gform').hidden=true;document.getElementById('gdone').hidden=false}
 document.getElementById('enter').addEventListener('click',unlock);
 let seen=false;try{seen=localStorage.getItem('advent2026')==='1'}catch(_){}
+if(/[?&]dabei\b/.test(location.search)){try{localStorage.setItem('advent2026','1')}catch(_){}seen=true}
 if(seen||location.hash==='#preview')unlock();
 render();
 showPrev();
